@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GastroMap | Explora Locales y Platos</title>
+  <title>GastroTingoMaría | Explora Locales y Platos</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -18,6 +18,7 @@
       --brand: #ff441f;
       --brand-soft: #fff0ec;
       --accent: #00b894;
+      --wa-green: #16a34a;
       --gold: #ffaa00;
       --shadow: 0 8px 24px rgba(24, 25, 31, 0.06);
     }
@@ -33,7 +34,7 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 3.5rem;
+      padding-bottom: 4.5rem;
     }
 
     /* Encabezado limpio estilo catálogo moderno sin login */
@@ -52,10 +53,17 @@
       flex-wrap: wrap;
     }
 
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--brand);
@@ -64,13 +72,40 @@
       cursor: pointer;
     }
 
-    .brand span.sub {
+    .xmas-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .live-tiktok-link {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--text);
       background: var(--soft);
-      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--border);
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .live-tiktok-link:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
     .search-wrap {
@@ -177,7 +212,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
@@ -185,14 +220,15 @@
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 0.55rem 0.95rem;
+      padding: 0.52rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
       transition: all 0.18s ease;
       white-space: nowrap;
     }
@@ -213,29 +249,405 @@
       background: #e63614;
     }
 
+    .btn-pill.publish {
+      background: #e8fbf0;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .btn-pill.publish:hover {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+
+    .btn-pill.wheel {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #b45309;
+    }
+
+    .btn-pill.wheel:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
     .container {
       max-width: 1320px;
       margin: 0 auto;
       padding: 1.35rem 4%;
     }
 
-    /* Carrusel horizontal de categorías estilo referencia */
+    /* Contador elegante en formato plato */
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .visit-plate {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fff6f2 68%, #ffe7df 100%);
+      border: 2px solid #ffd2c4;
+      box-shadow:
+        inset 0 0 0 4px #ffffff,
+        0 8px 20px rgba(255, 68, 31, 0.1);
+      border-radius: 999px;
+      padding: 0.52rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .visit-plate-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(255, 68, 31, 0.28);
+    }
+
+    .visit-plate strong {
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    /* Explicación clara de cómo sube un local en el podio */
+    .podium-rule-banner {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #16a34a;
+      border-radius: 14px;
+      padding: 0.65rem 0.95rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .podium-rule-banner strong {
+      color: var(--brand);
+    }
+
+    /* Podio visual Top 1, Top 2, Top 3 más interactuados */
+    .podium-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .podium-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fff8f5 100%);
+      border: 1px solid #ffd8cc;
+      border-radius: 14px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 4px 12px rgba(24, 25, 31, 0.04);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .podium-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+    }
+
+    .podium-medal {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    .podium-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .podium-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .podium-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ruleta interactiva */
+    .wheel-panel {
+      display: none;
+      background: linear-gradient(180deg, #fffdf7 0%, #fff7ed 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 22px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.12);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .wheel-panel.open {
+      display: block;
+    }
+
+    .wheel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--brand);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.22));
+    }
+
+    .wheel-disc {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 6px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(24, 25, 31, 0.16);
+      background: conic-gradient(
+        #ff441f 0deg 60deg,
+        #ffaa00 60deg 120deg,
+        #16a34a 120deg 180deg,
+        #2563eb 180deg 240deg,
+        #ec4899 240deg 300deg,
+        #8b5cf6 300deg 360deg
+      );
+      transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-center-cap {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--brand);
+      color: var(--brand);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .wheel-info-box {
+      flex: 1 1 280px;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .wheel-result-card {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+
+    .wheel-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Panel de alternativas Top 1 / Top 2 / Top 3 al pulsar "¿Dónde como?" */
+    .where-panel {
+      display: none;
+      background: #fff9f7;
+      border: 1.5px solid #ffc7b8;
+      border-radius: 20px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 10px 24px rgba(255, 68, 31, 0.08);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .where-panel.open {
+      display: block;
+    }
+
+    .where-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .where-panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .where-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .where-option-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.8rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: all 0.16s ease;
+    }
+
+    .where-option-card:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      transform: translateY(-2px);
+    }
+
+    .where-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .where-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .where-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Carrusel horizontal de categorías */
     .cat-section {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.2rem;
     }
 
     .cat-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
     .cat-title-main {
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .sort-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.16s ease;
+    }
+
+    .sort-chip.active,
+    .sort-chip:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .reset-filter-link {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .reset-filter-link:hover {
+      border-color: var(--text);
+      background: #eceef3;
     }
 
     .cat-scroller-wrap {
@@ -346,18 +758,7 @@
       color: var(--text);
     }
 
-    .reset-filter-link {
-      border: none;
-      background: var(--soft);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* Mapa colapsable por defecto en Calles + Satélite */
+    /* Mapa colapsable */
     .map-section {
       display: none;
       margin-bottom: 1.75rem;
@@ -424,7 +825,7 @@
       }
     }
 
-    /* Grilla estilo catálogo fotográfico */
+    /* Grilla de tarjetas */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -449,7 +850,6 @@
       border-color: #d4d8e3;
     }
 
-    /* Resaltado reluciente + flecha AQUÍ al buscar */
     .place-card.busqueda-activa {
       border: 2.5px solid var(--brand);
       background: linear-gradient(180deg, #fff8f6 0%, #ffffff 38%);
@@ -498,6 +898,31 @@
       display: block;
     }
 
+    .status-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .status-badge.open {
+      background: rgba(22, 163, 74, 0.92);
+      color: #fff;
+    }
+
+    .status-badge.closed {
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+    }
+
     .promo-tag {
       position: absolute;
       bottom: 10px;
@@ -509,6 +934,27 @@
       padding: 0.26rem 0.65rem;
       border-radius: 8px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .video-pill-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.26rem 0.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .video-pill-btn:hover {
+      background: var(--brand);
     }
 
     .place-body {
@@ -535,6 +981,15 @@
       gap: 0.28rem;
     }
 
+    .distance-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+
     .match-badge {
       font-size: 0.73rem;
       font-weight: 800;
@@ -544,21 +999,54 @@
       border-radius: 999px;
     }
 
+    .place-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.22rem;
+    }
+
     .place-title {
       font-size: 1.12rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 0.22rem;
+    }
+
+    .verified-icon {
+      color: #2563eb;
+      font-size: 1.05rem;
+      flex-shrink: 0;
     }
 
     .place-desc {
       font-size: 0.84rem;
       color: var(--muted);
       line-height: 1.38;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Chips rápidos de platos estrella */
+    .quick-dishes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
       margin-bottom: 0.75rem;
     }
 
-    /* Desplegable oculto por defecto (solo uno abierto a la vez) */
+    .quick-dish-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fff5f2;
+      color: #c2410c;
+      border: 1px solid #ffd8cc;
+      padding: 0.22rem 0.52rem;
+      border-radius: 8px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .menu-toggle-btn {
       width: 100%;
       background: var(--soft);
@@ -619,25 +1107,25 @@
 
     .actions {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.4rem;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.32rem;
       margin-top: auto;
     }
 
     .act-btn {
-      padding: 0.52rem 0.25rem;
+      padding: 0.5rem 0.2rem;
       border-radius: 11px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.24rem;
+      gap: 0.18rem;
       transition: all 0.15s ease;
     }
 
@@ -655,6 +1143,30 @@
       background: var(--brand-soft);
       border-color: #ffd4c9;
       color: var(--brand);
+    }
+
+    /* Botón flotante para dueños */
+    .floating-publish {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1500;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.68rem 1.05rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38);
+      transition: transform 0.18s ease;
+    }
+
+    .floating-publish:hover {
+      transform: translateY(-3px);
     }
 
     /* Pines y popup del mapa */
@@ -770,10 +1282,21 @@
 <body>
 
   <header>
-    <div class="brand" onclick="limpiarTodo()">
-      <i class="ph-fill ph-fork-knife"></i>
-      <span>GastroMap</span>
-      <span class="sub">En vivo · S/</span>
+    <div class="brand-group">
+      <div class="brand" onclick="limpiarTodo()">
+        <i class="ph-fill ph-fork-knife"></i>
+        <span>GastroTingoMaría</span>
+      </div>
+      <span class="xmas-tag" title="Especial Navidad">🎅🦌🎄</span>
+      <a
+        href="https://www.tiktok.com/@ortiz72026/video/7718633320799538438?_r=1&_t=ZS-9CIlDYDzxzQ"
+        target="_blank"
+        rel="noopener"
+        class="live-tiktok-link"
+        title="Ver video en TikTok"
+      >
+        <i class="ph-fill ph-tiktok-logo"></i> En vivo · S/
+      </a>
     </div>
 
     <div class="search-wrap" id="searchWrap">
@@ -793,19 +1316,101 @@
     </div>
 
     <div class="header-actions">
+      <a href="https://wa.me/51956113989?text=Hola%2C%20quiero%20registrar%20mi%20negocio%20en%20GastroTingoMar%C3%ADa." target="_blank" rel="noopener" class="btn-pill publish">
+        <i class="ph-bold ph-plus-circle"></i> Publicar mi local
+      </a>
+      <button type="button" class="btn-pill wheel" onclick="alternarRuleta()">
+        <i class="ph-bold ph-spinner-ball"></i> Ruleta 🎄
+      </button>
       <button type="button" class="btn-pill" id="btnToggleMapa" onclick="alternarMapa()">
         <i class="ph-bold ph-map-trifold"></i> Ver mapa
       </button>
-      <button type="button" class="btn-pill primary" onclick="sortearNegocio()">
-        <i class="ph-bold ph-dice-five"></i> ¿Dónde como?
+      <button type="button" class="btn-pill primary" onclick="alternarOpcionesDondeComo()">
+        <i class="ph-bold ph-dice-five"></i> ¿Dónde como? 🎅
       </button>
     </div>
   </header>
 
   <div class="container">
+    <!-- Contador elegante en un plato -->
+    <div class="stats-bar" id="statsBar">
+      <div class="visit-plate">
+        <span class="visit-plate-icon"><i class="ph-fill ph-fork-knife"></i></span>
+        <span>🎄 Eres la visita <strong id="totalVisitasTexto">0</strong></span>
+      </div>
+    </div>
+
+    <!-- Ruleta interactiva -->
+    <section class="wheel-panel" id="wheelPanel">
+      <div class="where-panel-header">
+        <span class="where-panel-title"><i class="ph-bold ph-spinner-ball"></i> Ruleta Navideña GastroTingoMaría 🦌🎄:</span>
+        <button type="button" class="hide-map-btn" onclick="cerrarRuleta()">
+          <i class="ph-bold ph-x"></i> Cerrar
+        </button>
+      </div>
+      <div class="wheel-grid">
+        <div class="wheel-stage">
+          <div class="wheel-pointer"></div>
+          <div class="wheel-disc" id="wheelDisc">
+            <div class="wheel-center-cap">GIRAR</div>
+          </div>
+        </div>
+        <div class="wheel-info-box">
+          <div class="wheel-result-card" id="wheelResultText">
+            <strong>¿Cómo suben los locales en el podio?</strong><br>
+            El podio <strong>Top 1, Top 2 y Top 3</strong> refleja los locales con <strong>más consultas por WhatsApp</strong> desde la web. Gira la ruleta para que te recomiende una opción o reto y súmale consultas por WhatsApp al local que elijas.
+          </div>
+          <div class="wheel-actions-row">
+            <button type="button" class="btn-pill primary" id="btnGirarRuleta" onclick="girarRuleta()">
+              <i class="ph-bold ph-play"></i> Girar ruleta
+            </button>
+            <button type="button" class="btn-pill wa" id="btnIrLocalRuleta" style="display:none;" onclick="irAlLocalDeRuleta()">
+              <i class="ph-bold ph-whatsapp-logo"></i> Consultar por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de alternativas Top 1, Top 2, Top 3 al pulsar "¿Dónde como?" -->
+    <section class="where-panel" id="wherePanel">
+      <div class="where-panel-header">
+        <span class="where-panel-title"><i class="ph-bold ph-fire"></i> 🎅 Elige una alternativa del Top más interactuado:</span>
+        <button type="button" class="hide-map-btn" onclick="cerrarPanelDondeComo()">
+          <i class="ph-bold ph-x"></i> Cerrar
+        </button>
+      </div>
+      <div class="where-options" id="whereOptions"></div>
+    </section>
+
+    <!-- Explicación directa de cómo sube un local en el podio -->
+    <div class="podium-rule-banner" id="podiumRuleBanner">
+      <span>
+        <i class="ph-bold ph-whatsapp-logo" style="color:#16a34a;"></i>
+        🎄 <strong>¿Cómo sube un local en el podio?</strong> Cada clic en su botón de <strong>WhatsApp</strong> desde la web suma consultas y ayuda a que escale al <strong>Top 1, Top 2 o Top 3</strong>.
+      </span>
+    </div>
+
+    <!-- Podio visual Top 1, Top 2, Top 3 más interactuados -->
+    <div class="podium-wrap" id="podiumWrap" style="display:none;"></div>
+
     <section class="cat-section">
       <div class="cat-header-row">
-        <h1 class="cat-title-main" id="tituloSeccion">Explorar categorías</h1>
+        <h1 class="cat-title-main" id="tituloSeccion">Explorar categorías 🎄</h1>
+        <div class="sort-bar">
+          <button type="button" class="sort-chip active" id="sortDefault" onclick="cambiarOrden('default')">
+            <i class="ph-bold ph-sparkle"></i> Destacados
+          </button>
+          <button type="button" class="reset-filter-link" id="btnResetFiltros" onclick="limpiarTodo()" style="display:none;">
+            Ver todos los locales
+          </button>
+          <button type="button" class="sort-chip" id="sortPrice" onclick="cambiarOrden('price')">
+            <i class="ph-bold ph-tag"></i> Más barato
+          </button>
+          <button type="button" class="sort-chip" id="sortNear" onclick="ordenarPorCercania()">
+            <i class="ph-bold ph-gps-fix"></i> Más cercanos
+          </button>
+        </div>
       </div>
 
       <div class="cat-scroller-wrap">
@@ -821,9 +1426,6 @@
 
     <div class="results-bar">
       <div class="results-count" id="contadorResultados">Locales disponibles</div>
-      <button type="button" class="reset-filter-link" id="btnResetFiltros" onclick="limpiarTodo()" style="display:none;">
-        Ver todos los locales
-      </button>
     </div>
 
     <section class="map-section" id="mapSection">
@@ -839,9 +1441,24 @@
     <div class="cards-grid" id="cardsGrid"></div>
   </div>
 
+  <!-- Botón flotante para registrar negocio -->
+  <a href="https://wa.me/51956113989?text=Hola%2C%20quiero%20publicar%20mi%20negocio%20en%20GastroTingoMar%C3%ADa." target="_blank" rel="noopener" class="floating-publish">
+    <i class="ph-bold ph-whatsapp-logo"></i> + Publicar mi local 🎅
+  </a>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypTwp_WNCh1fAKRpj4TJgO00MO0j3jukAMdf_Q2km4JO76vI4f3uN-HbpsYTbO_Klj/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWVEeTniEGoWjKtrwMLq18wg2qi1beLewYFHrl_g5Eia6sg103O9XaT1CGE6ds5FcR/exec";
+    const INCREMENTO_VISITAS = 73;
+    const ADMIN_WHATSAPP = "51956113989";
+    const NOMBRE_NEGOCIO_DESTINO = "TingoChef";
+    const PRECIO_MINIMO_TINGOCHEF = 6;
+
+    function parsearPrecioNumero(precio) {
+      if (precio === null || precio === undefined) return NaN;
+      const limpio = String(precio).replace(/s\s*\//gi, "").replace(/,/g, ".").replace(/[^\d.-]/g, "").trim();
+      return parseFloat(limpio);
+    }
 
     function formatearSoles(precio) {
       if (precio === null || precio === undefined) return "S/ 0.00";
@@ -854,6 +1471,71 @@
         return `S/ ${numero.toFixed(2)}`;
       }
       return `S/ ${texto}`;
+    }
+
+    // Regla para TingoChef: excluye platos menores a S/ 6.00 y agrupa todos los platos hacia "TingoChef"
+    function obtenerPlatosDelNegocio(nombreNegocio) {
+      const clave = String(nombreNegocio || "").toLowerCase().trim();
+      if (clave === NOMBRE_NEGOCIO_DESTINO.toLowerCase()) {
+        return platos.filter(p => {
+          const val = parsearPrecioNumero(p.precio);
+          return !isNaN(val) && val >= PRECIO_MINIMO_TINGOCHEF;
+        });
+      }
+      return platos.filter(
+        p => String(p.negocio || "").toLowerCase().trim() === clave
+      );
+    }
+
+    function extraerHoraHHMM(valorHora) {
+      if (!valorHora) return null;
+      const str = String(valorHora).trim();
+      if (str.includes("T")) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          const hh = String(d.getHours()).padStart(2, "0");
+          const mm = String(d.getMinutes()).padStart(2, "0");
+          return `${hh}:${mm}`;
+        }
+      }
+      const m = str.match(/(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return `${String(parseInt(m[1], 10)).padStart(2, "0")}:${m[2]}`;
+    }
+
+    function obtenerEstadoHorario(apertura, cierre) {
+      const apStr = extraerHoraHHMM(apertura);
+      const ciStr = extraerHoraHHMM(cierre);
+      if (!apStr || !ciStr) return null;
+
+      const toMins = (hhmm) => {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      };
+      const ini = toMins(apStr);
+      const fin = toMins(ciStr);
+
+      const ahora = new Date();
+      const minsAhora = ahora.getHours() * 60 + ahora.getMinutes();
+
+      const abierto = fin >= ini
+        ? (minsAhora >= ini && minsAhora <= fin)
+        : (minsAhora >= ini || minsAhora <= fin);
+
+      return abierto
+        ? { abierto: true, texto: "Abierto ahora" }
+        : { abierto: false, texto: `Abre ${apStr}` };
+    }
+
+    function calcularDistanciaKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     const CATEGORIAS_BASE = [
@@ -881,20 +1563,22 @@
     const demoNegocios = [
       {
         id: 101,
-        nombre: "El Encanto Amazónico",
+        nombre: "TingoChef",
         categoria: "Amazónico",
-        descripcion: "Tacacho con cecina, patarashca y juane tradicional.",
+        descripcion: "Todos los mejores platos y sabores de Tingo María desde S/ 6.00 en un solo lugar.",
         foto: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
-        telefono: "962111222",
-        whatsapp: "51962111222",
+        telefono: "956113989",
+        whatsapp: ADMIN_WHATSAPP,
         lat: -9.2954,
-        lng: -75.9978
+        lng: -75.9978,
+        hora_apertura: "08:00",
+        hora_cierre: "23:00"
       }
     ];
 
     const demoPlatos = [
-      { plato: "Tacacho con cecina", precio: "22.00", negocio: "El Encanto Amazónico" },
-      { plato: "Juane de gallina chacra", precio: "18.00", negocio: "El Encanto Amazónico" }
+      { plato: "Tacacho con cecina", precio: "22.00", negocio: "TingoChef" },
+      { plato: "Juane de gallina chacra", precio: "18.00", negocio: "TingoChef" }
     ];
 
     let negocios = JSON.parse(localStorage.getItem("gastromap_negocios"));
@@ -903,8 +1587,266 @@
     if (!negocios || negocios.length === 0) negocios = demoNegocios;
     if (!platos || platos.length === 0) platos = demoPlatos;
 
+    let estadisticas = JSON.parse(localStorage.getItem("gastromap_estad")) || {
+      visitas: 0,
+      consultasWa: {},
+      waMasConsultado: null
+    };
+
+    function obtenerTopInteractuados(cantidad = 3) {
+      const mapa = estadisticas.consultasWa || {};
+      const agrupado = {};
+      Object.values(mapa).forEach(item => {
+        if (!item) return;
+        const nombre = item.negocio ? String(item.negocio).trim() : String(item.whatsapp || "").trim();
+        if (!nombre) return;
+        const key = nombre.toLowerCase();
+        if (!agrupado[key]) agrupado[key] = { negocio: nombre, count: 0 };
+        agrupado[key].count += Number(item.count || 0);
+      });
+
+      const ordenados = Object.values(agrupado)
+        .filter(x => x.count > 0)
+        .sort((a, b) => b.count - a.count);
+
+      // Completa con locales disponibles si aún hay menos de 3 con interacciones registradas
+      const usados = new Set(ordenados.map(x => x.negocio.toLowerCase()));
+      for (const n of negocios) {
+        if (ordenados.length >= cantidad) break;
+        const nom = String(n.nombre || "").trim();
+        if (nom && !usados.has(nom.toLowerCase())) {
+          ordenados.push({ negocio: nom, count: 0 });
+          usados.add(nom.toLowerCase());
+        }
+      }
+      return ordenados.slice(0, cantidad);
+    }
+
+    function renderPodioTop3() {
+      const wrap = document.getElementById("podiumWrap");
+      const top = obtenerTopInteractuados(3);
+      if (!top.length) {
+        wrap.style.display = "none";
+        return;
+      }
+      const medallas = ["🥇🎅", "🥈🦌", "🥉🎄"];
+      const etiquetas = ["Top 1 más interactuado", "Top 2 más interactuado", "Top 3 más interactuado"];
+      wrap.style.display = "grid";
+      wrap.innerHTML = top.map((item, idx) => `
+        <div class="podium-card" onclick="buscarNegocioRapido('${String(item.negocio).replace(/'/g, "\\'")}')">
+          <span class="podium-medal">${medallas[idx]}</span>
+          <div class="podium-info">
+            <span class="podium-label">${etiquetas[idx]}</span>
+            <span class="podium-name">${item.negocio}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buscarNegocioRapido(nombre) {
+      document.getElementById("buscadorInput").value = nombre;
+      terminoBusqueda = nombre;
+      document.getElementById("btnLimpiarBusqueda").classList.add("visible");
+      actualizarUIFiltros();
+      renderTarjetas();
+      if (mapaInicializado) renderPines();
+      document.getElementById("cardsGrid").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderEstadisticasUI() {
+      const totalVisitas = Number(estadisticas.visitas || 0);
+      document.getElementById("totalVisitasTexto").textContent = totalVisitas.toLocaleString("es-PE");
+      renderPodioTop3();
+    }
+
+    function guardarEstadLocal() {
+      localStorage.setItem("gastromap_estad", JSON.stringify(estadisticas));
+      renderEstadisticasUI();
+    }
+
+    function aplicarDatosEstadRemotos(dataEstad) {
+      if (!dataEstad || typeof dataEstad !== "object") return;
+      if (typeof dataEstad.visitas === "number" && !isNaN(dataEstad.visitas)) {
+        estadisticas.visitas = Math.max(Number(estadisticas.visitas || 0), dataEstad.visitas);
+      }
+      if (dataEstad.waMasConsultado && typeof dataEstad.waMasConsultado === "object") {
+        estadisticas.waMasConsultado = dataEstad.waMasConsultado;
+      }
+      if (dataEstad.consultasWa && typeof dataEstad.consultasWa === "object") {
+        const merged = { ...(estadisticas.consultasWa || {}) };
+        Object.entries(dataEstad.consultasWa).forEach(([k, v]) => {
+          const prevCount = Number((merged[k] && merged[k].count) || 0);
+          const remCount = Number((v && v.count) || 0);
+          merged[k] = {
+            negocio: (v && v.negocio) || (merged[k] && merged[k].negocio) || "",
+            whatsapp: (v && v.whatsapp) || (merged[k] && merged[k].whatsapp) || k,
+            count: Math.max(prevCount, remCount)
+          };
+        });
+        estadisticas.consultasWa = merged;
+      }
+      guardarEstadLocal();
+    }
+
+    async function enviarEventoEstad(payload) {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const texto = await res.text();
+        try {
+          const json = JSON.parse(texto);
+          if (json && json.estad) {
+            aplicarDatosEstadRemotos(json.estad);
+            return;
+          }
+        } catch (_) {}
+      } catch (e) {
+        console.error("Error enviando a hoja Estad:", e);
+      }
+
+      try {
+        const params = new URLSearchParams({
+          action: payload.action || payload.tipo || "",
+          sheet: "Estad",
+          negocio: payload.negocio || "",
+          whatsapp: payload.whatsapp || ""
+        });
+        const resGet = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
+        const jsonGet = await resGet.json();
+        if (jsonGet && jsonGet.estad) {
+          aplicarDatosEstadRemotos(jsonGet.estad);
+        }
+      } catch (_) {}
+    }
+
+    async function registrarVisitaPagina() {
+      const yaContadaSesion = sessionStorage.getItem("gastromap_visita_registrada");
+      if (!yaContadaSesion) {
+        const baseActual = Number(estadisticas.visitas || 0);
+        estadisticas.visitas = baseActual + INCREMENTO_VISITAS;
+        sessionStorage.setItem("gastromap_visita_registrada", "1");
+        guardarEstadLocal();
+        await enviarEventoEstad({
+          tipo: "visita",
+          action: "registrarVisita",
+          sheet: "Estad",
+          incremento: INCREMENTO_VISITAS,
+          fecha: new Date().toISOString()
+        });
+      } else {
+        renderEstadisticasUI();
+      }
+    }
+
+    function registrarConsultaWhatsApp(nombreNegocio, whatsappNumero) {
+      const numLimpio = String(whatsappNumero || "").replace(/\D/g, "") || ADMIN_WHATSAPP;
+      const clave = `${numLimpio}_${String(nombreNegocio || "").trim().toLowerCase()}`;
+      const actual = estadisticas.consultasWa[clave] || {
+        negocio: nombreNegocio || "Negocio",
+        whatsapp: numLimpio,
+        count: 0
+      };
+      actual.count = Number(actual.count || 0) + 1;
+      estadisticas.consultasWa[clave] = actual;
+      estadisticas.waMasConsultado = null;
+      guardarEstadLocal();
+
+      enviarEventoEstad({
+        tipo: "whatsapp",
+        action: "registrarConsultaWhatsApp",
+        sheet: "Estad",
+        negocio: nombreNegocio || "",
+        whatsapp: numLimpio,
+        fecha: new Date().toISOString()
+      });
+    }
+
+    function construirLinkWhatsApp(nombreNegocio, whatsappNumero) {
+      const numLimpio = String(whatsappNumero || "").replace(/\D/g, "") || ADMIN_WHATSAPP;
+      const waMsg = encodeURIComponent(`Hola "${nombreNegocio}" los vi en GastroTingoMaría, desde la web https://comericociudad.github.io/lugares/.`);
+      return `https://wa.me/${numLimpio}?text=${waMsg}`;
+    }
+
+    function compartirLocal(nombreNegocio) {
+      const msg = `Mira "${nombreNegocio}" en GastroTingoMaría 🎄🍽️ https://comericociudad.github.io/lugares/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    /* Ruleta interactiva */
+    let anguloRuletaActual = 0;
+    let girandoRuleta = false;
+    let localSeleccionadoRuleta = null;
+
+    const RETOS_RULETA = [
+      "Apoya a este local con tu consulta por WhatsApp para sumarle puntos en el podio 🎅.",
+      "Revisa su carta completa y escríbele por WhatsApp para preguntar por su plato más pedido 🎄.",
+      "Comparte este local con un amigo y anímalo a consultarle por WhatsApp 🦌.",
+      "Mira su ubicación en el mapa y mándale un WhatsApp para armar el almuerzo o cena."
+    ];
+
+    function alternarRuleta() {
+      const panel = document.getElementById("wheelPanel");
+      const abrir = !panel.classList.contains("open");
+      document.getElementById("wherePanel").classList.remove("open");
+      panel.classList.toggle("open", abrir);
+      if (abrir) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function cerrarRuleta() {
+      document.getElementById("wheelPanel").classList.remove("open");
+    }
+
+    function girarRuleta() {
+      if (girandoRuleta || !negocios.length) return;
+      girandoRuleta = true;
+      const btn = document.getElementById("btnGirarRuleta");
+      btn.disabled = true;
+
+      const idxLocal = Math.floor(Math.random() * negocios.length);
+      const localElegido = negocios[idxLocal];
+      const retoElegido = RETOS_RULETA[Math.floor(Math.random() * RETOS_RULETA.length)];
+      localSeleccionadoRuleta = localElegido;
+
+      const vueltasExtra = 360 * (4 + Math.floor(Math.random() * 3));
+      const anguloDestino = Math.floor(Math.random() * 360);
+      anguloRuletaActual += vueltasExtra + anguloDestino;
+
+      const disc = document.getElementById("wheelDisc");
+      disc.style.transform = `rotate(${anguloRuletaActual}deg)`;
+
+      document.getElementById("wheelResultText").innerHTML =
+        `<strong>Girando...</strong> 🦌 Buscando un local y reto navideño para ti.`;
+
+      setTimeout(() => {
+        girandoRuleta = false;
+        btn.disabled = false;
+        document.getElementById("wheelResultText").innerHTML =
+          `🎄 <strong>Local elegido: ${localElegido.nombre}</strong> (${localElegido.categoria || "Restaurante"})<br>` +
+          `${retoElegido}<br>` +
+          `<span style="font-size:0.78rem; color:#666b7a;">Recuerda: el podio sube según las consultas por WhatsApp registradas desde la web.</span>`;
+
+        const btnWa = document.getElementById("btnIrLocalRuleta");
+        btnWa.style.display = "inline-flex";
+        buscarNegocioRapido(localElegido.nombre);
+      }, 3250);
+    }
+
+    function irAlLocalDeRuleta() {
+      if (!localSeleccionadoRuleta) return;
+      const waNum = String(localSeleccionadoRuleta.whatsapp || ADMIN_WHATSAPP).replace(/\D/g, "") || ADMIN_WHATSAPP;
+      registrarConsultaWhatsApp(localSeleccionadoRuleta.nombre, waNum);
+      window.open(construirLinkWhatsApp(localSeleccionadoRuleta.nombre, waNum), "_blank", "noopener");
+    }
+
     let categoriaActiva = "Todos";
     let terminoBusqueda = "";
+    let modoOrden = "default";
+    let ubicacionUsuario = null;
     let ultimoFoco = { lat: -9.2952, lng: -75.9985 };
     let mapaInicializado = false;
     let map = null;
@@ -912,12 +1854,98 @@
     let tarjetaAbiertaClave = null;
     const marcadoresPorId = new Map();
 
+    function alternarOpcionesDondeComo() {
+      const panel = document.getElementById("wherePanel");
+      const abrir = !panel.classList.contains("open");
+      if (!abrir) {
+        panel.classList.remove("open");
+        return;
+      }
+
+      document.getElementById("wheelPanel").classList.remove("open");
+
+      const top3 = obtenerTopInteractuados(3);
+      const etiquetas = ["Top 1 🎅", "Top 2 🦌", "Top 3 🎄"];
+      const container = document.getElementById("whereOptions");
+
+      container.innerHTML = top3.map((item, idx) => {
+        const negObj = negocios.find(
+          n => String(n.nombre || "").toLowerCase().trim() === String(item.negocio || "").toLowerCase().trim()
+        ) || negocios[0];
+        const catTxt = (negObj && negObj.categoria) ? negObj.categoria : "Restaurante";
+        const latVal = negObj && !isNaN(parseFloat(negObj.lat)) ? parseFloat(negObj.lat) : ultimoFoco.lat;
+        const lngVal = negObj && !isNaN(parseFloat(negObj.lng)) ? parseFloat(negObj.lng) : ultimoFoco.lng;
+        const idxNeg = negObj ? negocios.indexOf(negObj) : 0;
+        const clave = negObj ? String(negObj.id || `${negObj.nombre}_${idxNeg}`).replace(/[^a-zA-Z0-9_-]/g, "_") : "";
+
+        return `
+          <button type="button" class="where-option-card" onclick="elegirAlternativaDondeComo('${String(item.negocio).replace(/'/g, "\\'")}', '${clave}', ${latVal}, ${lngVal})">
+            <span class="where-tag">${etiquetas[idx]}</span>
+            <span class="where-name">${item.negocio}</span>
+            <span class="where-sub">${catTxt} · Ver en mapa y resaltar</span>
+          </button>
+        `;
+      }).join("");
+
+      panel.classList.add("open");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function cerrarPanelDondeComo() {
+      document.getElementById("wherePanel").classList.remove("open");
+    }
+
+    function elegirAlternativaDondeComo(nombre, clave, lat, lng) {
+      document.getElementById("buscadorInput").value = nombre;
+      terminoBusqueda = nombre;
+      document.getElementById("btnLimpiarBusqueda").classList.add("visible");
+      actualizarUIFiltros();
+      renderTarjetas();
+      if (!isNaN(lat) && !isNaN(lng)) {
+        mostrarMapa(lat, lng, 20, clave);
+      }
+    }
+
+    function cambiarOrden(nuevoModo) {
+      modoOrden = nuevoModo;
+      document.getElementById("sortDefault").classList.toggle("active", nuevoModo === "default");
+      document.getElementById("sortPrice").classList.toggle("active", nuevoModo === "price");
+      document.getElementById("sortNear").classList.toggle("active", nuevoModo === "near");
+      renderTarjetas();
+    }
+
+    function ordenarPorCercania() {
+      if (!navigator.geolocation) {
+        alert("Tu navegador no permite obtener la ubicación.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          ubicacionUsuario = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          cambiarOrden("near");
+        },
+        () => {
+          alert("Activa el permiso de ubicación para ver los locales más cercanos.");
+        }
+      );
+    }
+
     function desplazarCategorias(delta) {
       document.getElementById("catTrack").scrollLeft += delta;
     }
 
     function renderCategorias() {
       const track = document.getElementById("catTrack");
+      const categoriasConNegocios = new Set(
+        negocios
+          .map(n => String(n.categoria || "").trim().toLowerCase())
+          .filter(Boolean)
+      );
+
+      const activasBase = CATEGORIAS_BASE.filter(
+        c => c.nombre.toLowerCase() === "todos" || categoriasConNegocios.has(c.nombre.toLowerCase())
+      );
+
       const extras = negocios
         .map(n => String(n.categoria || "").trim())
         .filter(cat => cat && !CATEGORIAS_BASE.some(c => c.nombre.toLowerCase() === cat.toLowerCase()));
@@ -927,7 +1955,7 @@
         icono: obtenerIconoCategoria(nombre)
       }));
 
-      const listaCats = [...CATEGORIAS_BASE, ...unicosExtras];
+      const listaCats = [...activasBase, ...unicosExtras];
 
       track.innerHTML = listaCats.map(c => {
         const activa = categoriaActiva.toLowerCase() === c.nombre.toLowerCase();
@@ -952,12 +1980,16 @@
       const tieneFiltro = categoriaActiva !== "Todos" || terminoBusqueda.trim().length > 0;
       document.getElementById("btnResetFiltros").style.display = tieneFiltro ? "inline-flex" : "none";
       document.getElementById("tituloSeccion").textContent =
-        categoriaActiva === "Todos" ? "Explorar categorías" : categoriaActiva;
+        categoriaActiva === "Todos" ? "Explorar categorías 🎄" : categoriaActiva;
     }
 
     function limpiarTodo() {
       categoriaActiva = "Todos";
       terminoBusqueda = "";
+      modoOrden = "default";
+      document.getElementById("sortDefault").classList.add("active");
+      document.getElementById("sortPrice").classList.remove("active");
+      document.getElementById("sortNear").classList.remove("active");
       document.getElementById("buscadorInput").value = "";
       document.getElementById("btnLimpiarBusqueda").classList.remove("visible");
       document.getElementById("searchDropdown").classList.remove("open");
@@ -1062,6 +2094,9 @@
           platos = data.platos;
           localStorage.setItem("gastromap_platos", JSON.stringify(platos));
         }
+        if (data.estad) {
+          aplicarDatosEstadRemotos(data.estad);
+        }
         renderCategorias();
         renderTarjetas();
         if (mapaInicializado) renderPines();
@@ -1075,24 +2110,43 @@
       const nombreMatch = String(negocio.nombre || "").toLowerCase().includes(q);
       const catMatch = String(negocio.categoria || "").toLowerCase().includes(q);
       const descMatch = String(negocio.descripcion || "").toLowerCase().includes(q);
-      const platoMatch = platos.some(
-        p =>
-          String(p.negocio || "").toLowerCase().trim() === String(negocio.nombre || "").toLowerCase().trim() &&
-          String(p.plato || "").toLowerCase().includes(q)
+      const platoMatch = obtenerPlatosDelNegocio(negocio.nombre).some(
+        p => String(p.plato || "").toLowerCase().includes(q)
       );
       return nombreMatch || catMatch || descMatch || platoMatch;
+    }
+
+    function obtenerPrecioMinimoNegocio(nombreNegocio) {
+      const lista = obtenerPlatosDelNegocio(nombreNegocio)
+        .map(p => parsearPrecioNumero(p.precio))
+        .filter(v => !isNaN(v) && v > 0);
+      return lista.length ? Math.min(...lista) : Infinity;
     }
 
     function obtenerNegociosFiltrados() {
       const q = terminoBusqueda.toLowerCase().trim();
       const cat = categoriaActiva.toLowerCase().trim();
 
-      return negocios.filter(n => {
+      let filtrados = negocios.filter(n => {
         const pasaCat = cat === "todos" || String(n.categoria || "").toLowerCase().trim() === cat;
         if (!pasaCat) return false;
         if (!q) return true;
         return coincideConBusqueda(n, q);
       });
+
+      if (modoOrden === "price") {
+        filtrados = [...filtrados].sort(
+          (a, b) => obtenerPrecioMinimoNegocio(a.nombre) - obtenerPrecioMinimoNegocio(b.nombre)
+        );
+      } else if (modoOrden === "near" && ubicacionUsuario) {
+        filtrados = [...filtrados].sort((a, b) => {
+          const da = calcularDistanciaKm(ubicacionUsuario.lat, ubicacionUsuario.lng, parseFloat(a.lat), parseFloat(a.lng));
+          const db = calcularDistanciaKm(ubicacionUsuario.lat, ubicacionUsuario.lng, parseFloat(b.lat), parseFloat(b.lng));
+          return (isNaN(da) ? 9999 : da) - (isNaN(db) ? 9999 : db);
+        });
+      }
+
+      return filtrados;
     }
 
     function manejarBusqueda() {
@@ -1143,16 +2197,20 @@
         }
       });
 
+      const tieneTingoChef = negocios.some(n => String(n.nombre || "").toLowerCase().trim() === NOMBRE_NEGOCIO_DESTINO.toLowerCase());
+
       platos.forEach(p => {
+        const precioNum = parsearPrecioNumero(p.precio);
+        const esParaTingoChef = tieneTingoChef && !isNaN(precioNum) && precioNum >= PRECIO_MINIMO_TINGOCHEF;
         if (String(p.plato || "").toLowerCase().includes(q)) {
           const idxNeg = negocios.findIndex(
             n => String(n.nombre || "").toLowerCase().trim() === String(p.negocio || "").toLowerCase().trim()
           );
-          const negObj = idxNeg >= 0 ? negocios[idxNeg] : null;
+          const negObj = idxNeg >= 0 ? negocios[idxNeg] : (esParaTingoChef ? negocios.find(n => String(n.nombre || "").toLowerCase().trim() === NOMBRE_NEGOCIO_DESTINO.toLowerCase()) : null);
           sugerencias.push({
             clave: negObj ? String(negObj.id || `${negObj.nombre}_${idxNeg}`).replace(/[^a-zA-Z0-9_-]/g, "_") : "",
             etiqueta: `${p.plato} · ${formatearSoles(p.precio)}`,
-            sub: p.negocio,
+            sub: negObj ? negObj.nombre : p.negocio,
             tipo: "Plato",
             lat: negObj ? parseFloat(negObj.lat) : ultimoFoco.lat,
             lng: negObj ? parseFloat(negObj.lng) : ultimoFoco.lng,
@@ -1213,15 +2271,32 @@
       }
 
       lista.forEach((n, idx) => {
-        const platosDelNegocio = platos.filter(
-          p => String(p.negocio || "").toLowerCase().trim() === String(n.nombre || "").toLowerCase().trim()
-        );
+        const platosDelNegocio = obtenerPlatosDelNegocio(n.nombre);
 
         const platosHtml = platosDelNegocio.length
           ? platosDelNegocio
               .map(p => `<div class="menu-item"><span>${p.plato}</span><span class="menu-price">${formatearSoles(p.precio)}</span></div>`)
               .join("")
           : `<div style="font-size:0.8rem; color:#666b7a;">Sin platos registrados aún</div>`;
+
+        const quickChipsHtml = platosDelNegocio.slice(0, 2).length
+          ? `<div class="quick-dishes">${platosDelNegocio.slice(0, 2).map(p => `<span class="quick-dish-chip">${p.plato} · ${formatearSoles(p.precio)}</span>`).join("")}</div>`
+          : "";
+
+        const estadoHorario = obtenerEstadoHorario(n.hora_apertura, n.hora_cierre);
+        const statusHtml = estadoHorario
+          ? `<span class="status-badge ${estadoHorario.abierto ? "open" : "closed"}"><i class="ph-fill ph-circle" style="font-size:0.5rem;"></i> ${estadoHorario.texto}</span>`
+          : "";
+
+        const videoHtml = n.video_url
+          ? `<a href="${n.video_url}" target="_blank" rel="noopener" class="video-pill-btn"><i class="ph-fill ph-play-circle"></i> Video</a>`
+          : "";
+
+        let distHtml = "";
+        if (ubicacionUsuario && !isNaN(parseFloat(n.lat)) && !isNaN(parseFloat(n.lng))) {
+          const km = calcularDistanciaKm(ubicacionUsuario.lat, ubicacionUsuario.lng, parseFloat(n.lat), parseFloat(n.lng));
+          distHtml = `<span class="distance-badge">${km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>`;
+        }
 
         const esDestacado = q.length > 0 && coincideConBusqueda(n, q);
         const platoCoincidente = q.length > 0
@@ -1231,12 +2306,12 @@
         const iconoCat = obtenerIconoCategoria(n.categoria);
         const clave = String(n.id || `${n.nombre}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, "_");
         const estaAbierto = tarjetaAbiertaClave === clave;
-        const waNum = String(n.whatsapp || "").replace(/\D/g, "");
-        const waMsg = encodeURIComponent(`Hola *${n.nombre}*, los vi en GastroMap.`);
-        const linkWa = `https://wa.me/${waNum}?text=${waMsg}`;
-        const linkTel = `tel:${String(n.telefono || "").trim()}`;
+        const waNum = String(n.whatsapp || ADMIN_WHATSAPP).replace(/\D/g, "") || ADMIN_WHATSAPP;
+        const linkWa = construirLinkWhatsApp(n.nombre, waNum);
+        const linkTel = `tel:${String(n.telefono || "956113989").trim()}`;
         const linkRuta = `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`;
         const fotoSegura = n.foto || "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600";
+        const nombreEscapado = String(n.nombre || "").replace(/'/g, "\\'");
 
         const flechaAquiHtml = esDestacado
           ? `<div class="aqui-flecha"><i class="ph-bold ph-arrow-down-right"></i> AQUÍ</div>`
@@ -1252,15 +2327,22 @@
           ${flechaAquiHtml}
           <div class="place-img">
             <img src="${fotoSegura}" alt="${n.nombre}" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600'">
+            ${statusHtml}
             ${platosDelNegocio.length ? `<span class="promo-tag">${platosDelNegocio.length} platos</span>` : ""}
+            ${videoHtml}
           </div>
           <div class="place-body">
             <div class="place-top-meta">
               <span class="place-cat-mini"><i class="${iconoCat}"></i> ${n.categoria || "Restaurante"}</span>
+              ${distHtml}
               ${matchChipHtml}
             </div>
-            <h3 class="place-title">${n.nombre}</h3>
+            <div class="place-title-row">
+              <h3 class="place-title">${n.nombre}</h3>
+              <i class="ph-fill ph-seal-check verified-icon" title="Local en GastroTingoMaría"></i>
+            </div>
             <p class="place-desc">${n.descripcion || ""}</p>
+            ${quickChipsHtml}
 
             <button type="button" class="menu-toggle-btn" id="menuBtn_${clave}" onclick="alternarPlatosTarjeta('${clave}')">
               <span><i class="ph-bold ph-fork-knife"></i> ${estaAbierto ? "Ocultar platos" : "Ver platos y precios"}</span>
@@ -1273,10 +2355,13 @@
 
             <div class="actions">
               <a href="${linkTel}" class="act-btn"><i class="ph-bold ph-phone"></i> Llamar</a>
-              <a href="${linkWa}" target="_blank" rel="noopener" class="act-btn wa"><i class="ph-bold ph-whatsapp-logo"></i> WA</a>
+              <a href="${linkWa}" target="_blank" rel="noopener" class="act-btn wa" onclick="registrarConsultaWhatsApp('${nombreEscapado}', '${waNum}')"><i class="ph-bold ph-whatsapp-logo"></i> WA</a>
               <a href="${linkRuta}" target="_blank" rel="noopener" class="act-btn"><i class="ph-bold ph-navigation-arrow"></i> Ruta</a>
               <button type="button" class="act-btn pin" onclick="mostrarMapa(${n.lat}, ${n.lng}, 20, '${clave}')">
                 <i class="ph-bold ph-map-pin"></i> Mapa
+              </button>
+              <button type="button" class="act-btn" onclick="compartirLocal('${nombreEscapado}')" title="Compartir">
+                <i class="ph-bold ph-share-network"></i>
               </button>
             </div>
           </div>
@@ -1286,22 +2371,20 @@
     }
 
     function construirPopupHtml(n) {
-      const platosDelNegocio = platos.filter(
-        p => String(p.negocio || "").toLowerCase().trim() === String(n.nombre || "").toLowerCase().trim()
-      );
+      const platosDelNegocio = obtenerPlatosDelNegocio(n.nombre);
 
       const platosHtml = platosDelNegocio.length
-        ? platosDelNegocio
+        ? platosDelNegocio.slice(0, 6)
             .map(p => `<div class="popup-dish"><span>${p.plato}</span><span class="menu-price">${formatearSoles(p.precio)}</span></div>`)
             .join("")
         : `<div style="font-size:0.76rem; color:#666b7a;">Sin platos registrados aún</div>`;
 
-      const waNum = String(n.whatsapp || "").replace(/\D/g, "");
-      const waMsg = encodeURIComponent(`Hola *${n.nombre}*, los vi en GastroMap.`);
-      const linkWa = `https://wa.me/${waNum}?text=${waMsg}`;
-      const linkTel = `tel:${String(n.telefono || "").trim()}`;
+      const waNum = String(n.whatsapp || ADMIN_WHATSAPP).replace(/\D/g, "") || ADMIN_WHATSAPP;
+      const linkWa = construirLinkWhatsApp(n.nombre, waNum);
+      const linkTel = `tel:${String(n.telefono || "956113989").trim()}`;
       const linkGoogleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${n.lat},${n.lng}`)}`;
       const fotoSegura = n.foto || "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600";
+      const nombreEscapado = String(n.nombre || "").replace(/'/g, "\\'");
 
       return `
         <div class="popup-hero">
@@ -1315,7 +2398,7 @@
           </div>
           <div class="popup-actions">
             <a href="${linkTel}" class="pop-btn pop-call"><i class="ph-bold ph-phone"></i> Llamar</a>
-            <a href="${linkWa}" target="_blank" rel="noopener" class="pop-btn pop-wa"><i class="ph-bold ph-whatsapp-logo"></i> WA</a>
+            <a href="${linkWa}" target="_blank" rel="noopener" class="pop-btn pop-wa" onclick="registrarConsultaWhatsApp('${nombreEscapado}', '${waNum}')"><i class="ph-bold ph-whatsapp-logo"></i> WA</a>
             <a href="${linkGoogleMaps}" target="_blank" rel="noopener" class="pop-btn pop-gmaps"><i class="ph-bold ph-map-trifold"></i> Mapa</a>
           </div>
         </div>
@@ -1351,21 +2434,10 @@
       });
     }
 
-    function sortearNegocio() {
-      const lista = obtenerNegociosFiltrados().filter(
-        n => !isNaN(parseFloat(n.lat)) && !isNaN(parseFloat(n.lng))
-      );
-      if (!lista.length) return;
-
-      const idx = Math.floor(Math.random() * lista.length);
-      const elegido = lista[idx];
-      const clave = String(elegido.id || `${elegido.nombre}_${idx}`).replace(/[^a-zA-Z0-9_-]/g, "_");
-      mostrarMapa(parseFloat(elegido.lat), parseFloat(elegido.lng), 20, clave);
-    }
-
     renderCategorias();
     actualizarUIFiltros();
     renderTarjetas();
+    registrarVisitaPagina();
     sincronizarRemoto();
   </script>
 </body>
