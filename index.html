@@ -3,39 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Cam Hub — Visor Multi-Protocolo</title>
+  <title>Directorio Público de Cámaras — Selector 1, 2, 3...</title>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <style>
     :root {
-      --bg: #070c16; --panel: #0f172a; --card: #111c33; --border: #233554;
+      --bg: #070d18; --panel: #0f172a; --card: #121f38; --border: #243758;
       --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --err: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-    .topbar {
+    header {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 10;
+      padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
     }
-    .topbar h1 { margin: 0 auto 0 0; font-size: 1.05rem; letter-spacing: 0.2px; }
+    header h1 { margin: 0 auto 0 0; font-size: 1rem; }
     input, select, button {
       padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
-      background: #070c16; color: var(--text); font-size: 0.85rem;
+      background: #070d18; color: var(--text); font-size: 0.84rem;
     }
     button { cursor: pointer; font-weight: 600; }
     button.primary { background: var(--accent); color: #04101d; border: none; }
-    .layout { display: grid; grid-template-columns: 290px 1fr; min-height: calc(100vh - 58px); }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
-    aside { background: var(--panel); border-right: 1px solid var(--border); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .add-box { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-    .cam-item {
-      border: 1px solid var(--border); background: var(--card); border-radius: 8px;
-      padding: 8px 10px; display: flex; justify-content: space-between; gap: 8px; align-items: center;
+    .layout { display: grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 54px); }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    aside {
+      background: var(--panel); border-right: 1px solid var(--border);
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+      max-height: calc(100vh - 54px); overflow: auto; position: sticky; top: 54px;
     }
-    .cam-item strong { display: block; font-size: 0.86rem; }
-    .cam-item small { color: var(--muted); font-size: 0.74rem; }
+    .pick-bar { display: flex; gap: 6px; }
+    .pick-bar input { flex: 1; }
+    .dir-bar { display: flex; gap: 6px; }
+    .dir-bar input { flex: 1; font-size: 0.78rem; }
+    .cam-row {
+      display: grid; grid-template-columns: 28px 22px 1fr auto; gap: 6px; align-items: center;
+      padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border); background: var(--card);
+      font-size: 0.8rem;
+    }
+    .num { color: var(--accent); font-weight: 700; text-align: center; }
+    .tag { font-size: 0.68rem; color: var(--muted); background: #070d18; padding: 2px 6px; border-radius: 999px; }
     .grid {
-      padding: 14px; display: grid; gap: 12px;
+      padding: 12px; display: grid; gap: 10px;
       grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
       align-content: start;
     }
@@ -45,120 +53,141 @@
     }
     .tile-head {
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      padding: 7px 10px; background: #0b1324; font-size: 0.8rem;
+      padding: 6px 10px; background: #091120; font-size: 0.78rem;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--muted); margin-right: 5px; }
     .dot.ok { background: var(--ok); }
     .dot.err { background: var(--err); }
-    .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #020617; }
+    .stage { width: 100%; aspect-ratio: 16 / 9; background: #020617; }
     video, img, iframe { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
-    .tile-foot { display: flex; gap: 6px; padding: 6px 8px; background: #0b1324; }
-    .tile-foot button { padding: 4px 8px; font-size: 0.75rem; }
-    .hidden-input { display: none; }
+    .tile-foot { display: flex; gap: 6px; padding: 6px 8px; background: #091120; }
+    .tile-foot button { padding: 4px 8px; font-size: 0.74rem; }
+    .status-msg { font-size: 0.76rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <h1>Global Cam Hub</h1>
-    <select id="layoutCols" title="Columnas">
+  <header>
+    <h1>Visor de Directorios Públicos</h1>
+    <input id="searchInput" placeholder="Buscar nombre, país, tipo..." style="width:190px;" />
+    <select id="colsSelect" title="Columnas">
       <option value="1">1x1</option>
       <option value="2" selected>2x2</option>
       <option value="3">3x3</option>
+      <option value="4">4x4</option>
     </select>
-    <button id="exportBtn" type="button">Exportar JSON</button>
-    <button id="importBtn" type="button">Importar JSON</button>
-    <input id="importFile" class="hidden-input" type="file" accept="application/json" />
+    <button id="clearBtn" type="button">Limpiar selección</button>
   </header>
 
   <div class="layout">
     <aside>
-      <div class="add-box">
-        <input id="nameInput" placeholder="Nombre / País / Ciudad" />
-        <select id="typeInput">
-          <option value="hls">HLS (.m3u8)</option>
-          <option value="webrtc">WebRTC (WHEP URL)</option>
-          <option value="snapshot">Snapshot / Refresco</option>
-          <option value="mjpeg">MJPEG / Stream IMG</option>
-          <option value="iframe">Embed (iframe)</option>
-        </select>
-        <input id="urlInput" type="url" placeholder="https://..." />
-        <input id="intervalInput" type="number" min="1" max="300" value="5" title="Segundos de refresco (snapshot)" />
-        <button id="addBtn" class="primary" type="button">Agregar cámara</button>
+      <div class="dir-bar">
+        <input id="dirUrl" type="url" value="https://iptv-org.github.io/api/streams.json" title="Directorio JSON público" />
+        <button id="loadDirBtn" class="primary" type="button">Cargar</button>
       </div>
-      <div id="catalog" style="display:flex;flex-direction:column;gap:8px;overflow:auto;"></div>
+
+      <div class="pick-bar">
+        <input id="numPicker" placeholder="Ver #: ej. 1,2,5 o 1-4" />
+        <button id="applyNumBtn" type="button">Aplicar</button>
+      </div>
+
+      <div id="statusMsg" class="status-msg">Listo.</div>
+      <div id="list"></div>
     </aside>
 
     <main id="grid" class="grid"></main>
   </div>
 
   <script>
-    const STORAGE_KEY = "global_cam_hub_v1";
-    const DEFAULT_CAMS = [
-      { id: crypto.randomUUID(), name: "Demo HLS Global", type: "hls", url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8", interval: 5 },
-      { id: crypto.randomUUID(), name: "Demo Embed Live", type: "iframe", url: "https://www.youtube.com/embed/jfKfPfyJRdk", interval: 5 }
+    const FALLBACK_CATALOG = [
+      { name: "Demo HLS Global 01", type: "hls", url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+      { name: "Demo Embed Live 02", type: "iframe", url: "https://www.youtube.com/embed/jfKfPfyJRdk" },
+      { name: "Demo HLS Backup 03", type: "hls", url: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8" }
     ];
 
+    const listEl = document.getElementById("list");
     const gridEl = document.getElementById("grid");
-    const catalogEl = document.getElementById("catalog");
-    const layoutColsEl = document.getElementById("layoutCols");
+    const searchEl = document.getElementById("searchInput");
+    const colsEl = document.getElementById("colsSelect");
+    const dirUrlEl = document.getElementById("dirUrl");
+    const numPickerEl = document.getElementById("numPicker");
+    const statusEl = document.getElementById("statusMsg");
+
+    let catalog = [];
+    let selectedIndices = new Set([0]);
     const cleanups = new Map();
 
-    let cams = loadCams();
-    let activeIds = new Set(cams.slice(0, 2).map(c => c.id));
+    function stopTile(idx) {
+      const fn = cleanups.get(idx);
+      if (fn) { fn(); cleanups.delete(idx); }
+    }
 
-    function loadCams() {
+    function normalizeDirectory(data) {
+      if (Array.isArray(data)) {
+        const mapped = data
+          .filter(x => x && x.url)
+          .slice(0, 120)
+          .map((x, i) => ({
+            name: x.title || x.name || x.channel || `Canal ${i + 1}`,
+            type: x.url.includes(".m3u8") ? "hls" : (x.type || "hls"),
+            url: x.url
+          }));
+        if (mapped.length) return mapped;
+      }
+      return FALLBACK_CATALOG;
+    }
+
+    async function loadDirectory() {
+      const url = dirUrlEl.value.trim();
+      statusEl.textContent = "Consultando directorio...";
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_CAMS);
-      } catch { return structuredClone(DEFAULT_CAMS); }
+        const localRes = await fetch("./cameras.json", { cache: "no-store" });
+        if (localRes.ok) {
+          catalog = normalizeDirectory(await localRes.json());
+          statusEl.textContent = `Cargado ./cameras.json (${catalog.length} fuentes).`;
+          selectedIndices = new Set([0]);
+          render();
+          return;
+        }
+      } catch {}
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        catalog = normalizeDirectory(await res.json());
+        statusEl.textContent = `Directorio remoto listo (${catalog.length} fuentes).`;
+      } catch (err) {
+        catalog = FALLBACK_CATALOG;
+        statusEl.textContent = `Sin acceso directo al directorio (${err.message}); usando fallback.`;
+      }
+      selectedIndices = new Set([0]);
+      render();
     }
 
-    function saveCams() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cams));
-    }
-
-    function stopTile(id) {
-      const fn = cleanups.get(id);
-      if (fn) { fn(); cleanups.delete(id); }
-    }
-
-    async function startWebRTC(videoEl, whepUrl, onStatus) {
-      const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
-      pc.addTransceiver("video", { direction: "recvonly" });
-      pc.addTransceiver("audio", { direction: "recvonly" });
-      pc.ontrack = (ev) => { videoEl.srcObject = ev.streams[0]; onStatus("ok", "WebRTC OK"); };
-      const offer = await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      const res = await fetch(whepUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/sdp" },
-        body: offer.sdp
+    function parseNumberSelection(expr, max) {
+      const set = new Set();
+      expr.split(",").map(s => s.trim()).filter(Boolean).forEach(part => {
+        if (part.includes("-")) {
+          const [a, b] = part.split("-").map(Number);
+          if (!Number.isNaN(a) && !Number.isNaN(b)) {
+            for (let n = Math.min(a, b); n <= Math.max(a, b); n++) {
+              if (n >= 1 && n <= max) set.add(n - 1);
+            }
+          }
+        } else {
+          const n = Number(part);
+          if (n >= 1 && n <= max) set.add(n - 1);
+        }
       });
-      if (!res.ok) throw new Error(`WHEP HTTP ${res.status}`);
-      await pc.setRemoteDescription({ type: "answer", sdp: await res.text() });
-      return () => pc.close();
+      return set;
     }
 
-    function mountStream(cam, stageEl, dotEl, statusEl) {
-      stopTile(cam.id);
+    function mountStream(idx, cam, stageEl, dotEl, stEl) {
+      stopTile(idx);
       stageEl.innerHTML = "";
-      let retries = 0;
-      let timer = null;
       let hls = null;
-      let abortCleanup = null;
+      let timer = null;
 
-      const setState = (cls, text) => {
-        dotEl.className = `dot ${cls}`;
-        statusEl.textContent = text;
-      };
-
-      const scheduleRetry = (fn) => {
-        if (retries >= 5) return setState("err", "Sin conexión (límite)");
-        const delay = Math.min(30000, 1500 * (2 ** retries++));
-        setState("err", `Reintentando en ${Math.round(delay / 1000)}s`);
-        timer = setTimeout(fn, delay);
-      };
+      const setState = (cls, txt) => { dotEl.className = `dot ${cls}`; stEl.textContent = txt; };
 
       if (cam.type === "iframe") {
         const ifr = document.createElement("iframe");
@@ -167,173 +196,130 @@
         ifr.allowFullscreen = true;
         stageEl.appendChild(ifr);
         setState("ok", "IFRAME");
-      } else if (cam.type === "mjpeg") {
-        const img = document.createElement("img");
-        img.crossOrigin = "anonymous";
-        img.src = cam.url;
-        img.onload = () => setState("ok", "MJPEG");
-        img.onerror = () => scheduleRetry(() => { img.src = `${cam.url}${cam.url.includes("?") ? "&" : "?"}r=${Date.now()}`; });
-        stageEl.appendChild(img);
       } else if (cam.type === "snapshot") {
         const img = document.createElement("img");
-        img.crossOrigin = "anonymous";
-        const tick = () => {
-          const sep = cam.url.includes("?") ? "&" : "?";
-          img.src = `${cam.url}${sep}t=${Date.now()}`;
-        };
-        img.onload = () => { retries = 0; setState("ok", `SNAP ${cam.interval}s`); };
-        img.onerror = () => scheduleRetry(tick);
+        const tick = () => { img.src = `${cam.url}${cam.url.includes("?") ? "&" : "?"}t=${Date.now()}`; };
+        img.onload = () => setState("ok", "SNAP");
+        img.onerror = () => setState("err", "Error/CORS");
         stageEl.appendChild(img);
         tick();
-        timer = setInterval(tick, (cam.interval || 5) * 1000);
-      } else if (cam.type === "webrtc") {
-        const vid = document.createElement("video");
-        vid.autoplay = vid.muted = vid.playsInline = vid.controls = true;
-        stageEl.appendChild(vid);
-        const run = () => startWebRTC(vid, cam.url, setState).then(c => { abortCleanup = c; }).catch(() => scheduleRetry(run));
-        run();
+        timer = setInterval(tick, 5000);
       } else {
         const vid = document.createElement("video");
         vid.autoplay = vid.muted = vid.playsInline = vid.controls = true;
         stageEl.appendChild(vid);
-        const playHls = () => {
-          if (vid.canPlayType("application/vnd.apple.mpegurl")) {
-            vid.src = cam.url;
-            vid.play().then(() => setState("ok", "HLS")).catch(() => scheduleRetry(playHls));
-          } else if (window.Hls && Hls.isSupported()) {
-            hls = new Hls({ enableWorker: true, lowLatencyMode: true });
-            hls.loadSource(cam.url);
-            hls.attachMedia(vid);
-            hls.on(Hls.Events.MANIFEST_PARSED, () => { retries = 0; vid.play().catch(() => {}); setState("ok", "HLS"); });
-            hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) { hls.destroy(); scheduleRetry(playHls); } });
-          } else {
-            setState("err", "No soportado");
-          }
-        };
-        playHls();
+        if (vid.canPlayType("application/vnd.apple.mpegurl")) {
+          vid.src = cam.url;
+          vid.play().then(() => setState("ok", "HLS")).catch(() => setState("err", "Bloqueado"));
+        } else if (window.Hls && Hls.isSupported()) {
+          hls = new Hls({ enableWorker: true });
+          hls.loadSource(cam.url);
+          hls.attachMedia(vid);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => { vid.play().catch(() => {}); setState("ok", "HLS"); });
+          hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) setState("err", "Error/CORS"); });
+        } else {
+          setState("err", "No soportado");
+        }
       }
 
-      cleanups.set(cam.id, () => {
+      cleanups.set(idx, () => {
         if (timer) clearInterval(timer);
         if (hls) hls.destroy();
-        if (abortCleanup) abortCleanup();
       });
     }
 
-    function captureFrame(stageEl, name) {
+    function capturePng(stageEl, name) {
       const vid = stageEl.querySelector("video");
       const img = stageEl.querySelector("img");
       const c = document.createElement("canvas");
       const ctx = c.getContext("2d");
       try {
-        if (vid && vid.videoWidth) {
-          c.width = vid.videoWidth; c.height = vid.videoHeight;
-          ctx.drawImage(vid, 0, 0);
-        } else if (img && img.naturalWidth) {
-          c.width = img.naturalWidth; c.height = img.naturalHeight;
-          ctx.drawImage(img, 0, 0);
-        } else return;
+        if (vid && vid.videoWidth) { c.width = vid.videoWidth; c.height = vid.videoHeight; ctx.drawImage(vid, 0, 0); }
+        else if (img && img.naturalWidth) { c.width = img.naturalWidth; c.height = img.naturalHeight; ctx.drawImage(img, 0, 0); }
+        else return;
         const a = document.createElement("a");
-        a.download = `${name.replace(/\s+/g, "_")}_${Date.now()}.png`;
+        a.download = `cam_${name.replace(/\W+/g, "_")}_${Date.now()}.png`;
         a.href = c.toDataURL("image/png");
         a.click();
       } catch {
-        alert("No se puede capturar: el origen de la cámara bloquea CORS.");
+        alert("Captura bloqueada por CORS del origen.");
       }
     }
 
     function render() {
-      gridEl.style.setProperty("--cols", layoutColsEl.value);
-      catalogEl.innerHTML = "";
-      cams.forEach(cam => {
-        const row = document.createElement("div");
-        row.className = "cam-item";
-        const isOpen = activeIds.has(cam.id);
+      gridEl.style.setProperty("--cols", colsEl.value);
+      const q = searchEl.value.trim().toLowerCase();
+
+      listEl.innerHTML = "";
+      catalog.forEach((cam, idx) => {
+        const text = `${idx + 1} ${cam.name} ${cam.type}`.toLowerCase();
+        if (q && !text.includes(q)) return;
+
+        const row = document.createElement("label");
+        row.className = "cam-row";
+        const checked = selectedIndices.has(idx);
         row.innerHTML = `
-          <div><strong>${cam.name}</strong><small>${cam.type.toUpperCase()}</small></div>
-          <div style="display:flex;gap:4px;">
-            <button type="button" data-act="toggle">${isOpen ? "Ocultar" : "Ver"}</button>
-            <button type="button" data-act="del">✕</button>
-          </div>`;
-        row.querySelector('[data-act="toggle"]').onclick = () => {
-          if (activeIds.has(cam.id)) { activeIds.delete(cam.id); stopTile(cam.id); }
-          else activeIds.add(cam.id);
-          render();
+          <span class="num">#${idx + 1}</span>
+          <input type="checkbox" ${checked ? "checked" : ""} />
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${cam.name}">${cam.name}</span>
+          <span class="tag">${cam.type.toUpperCase()}</span>
+        `;
+        row.querySelector("input").onchange = (e) => {
+          if (e.target.checked) selectedIndices.add(idx);
+          else { selectedIndices.delete(idx); stopTile(idx); }
+          renderGrid();
         };
-        row.querySelector('[data-act="del"]').onclick = () => {
-          stopTile(cam.id);
-          cams = cams.filter(x => x.id !== cam.id);
-          activeIds.delete(cam.id);
-          saveCams();
-          render();
-        };
-        catalogEl.appendChild(row);
+        listEl.appendChild(row);
       });
 
-      const currentIds = new Set(activeIds);
-      [...cleanups.keys()].forEach(id => { if (!currentIds.has(id)) stopTile(id); });
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const active = [...selectedIndices].filter(i => catalog[i]);
+      [...cleanups.keys()].forEach(idx => { if (!selectedIndices.has(idx)) stopTile(idx); });
       gridEl.innerHTML = "";
 
-      cams.filter(c => activeIds.has(c.id)).forEach(cam => {
+      active.forEach(idx => {
+        const cam = catalog[idx];
         const tile = document.createElement("section");
         tile.className = "tile";
         tile.innerHTML = `
           <div class="tile-head">
-            <span><i class="dot"></i><strong>${cam.name}</strong></span>
+            <span><i class="dot"></i><strong>#${idx + 1} · ${cam.name}</strong></span>
             <span class="st">Conectando...</span>
           </div>
           <div class="stage"></div>
           <div class="tile-foot">
-            <button type="button" data-cap>Capturar PNG</button>
+            <button type="button" data-cap>PNG</button>
             <button type="button" data-rec>Reconectar</button>
+            <button type="button" data-rm>Quitar</button>
           </div>`;
         const dot = tile.querySelector(".dot");
         const st = tile.querySelector(".st");
         const stage = tile.querySelector(".stage");
-        tile.querySelector("[data-cap]").onclick = () => captureFrame(stage, cam.name);
-        tile.querySelector("[data-rec]").onclick = () => mountStream(cam, stage, dot, st);
+        tile.querySelector("[data-cap]").onclick = () => capturePng(stage, cam.name);
+        tile.querySelector("[data-rec]").onclick = () => mountStream(idx, cam, stage, dot, st);
+        tile.querySelector("[data-rm]").onclick = () => { selectedIndices.delete(idx); stopTile(idx); render(); };
         gridEl.appendChild(tile);
-        mountStream(cam, stage, dot, st);
+        mountStream(idx, cam, stage, dot, st);
       });
     }
 
-    document.getElementById("addBtn").onclick = () => {
-      const name = document.getElementById("nameInput").value.trim();
-      const type = document.getElementById("typeInput").value;
-      const url = document.getElementById("urlInput").value.trim();
-      const interval = Number(document.getElementById("intervalInput").value) || 5;
-      if (!url) return;
-      const cam = { id: crypto.randomUUID(), name: name || url, type, url, interval };
-      cams.unshift(cam);
-      activeIds.add(cam.id);
-      saveCams();
+    document.getElementById("loadDirBtn").onclick = loadDirectory;
+    document.getElementById("applyNumBtn").onclick = () => {
+      selectedIndices = parseNumberSelection(numPickerEl.value, catalog.length);
       render();
     };
-
-    layoutColsEl.onchange = render;
-
-    document.getElementById("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(cams, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "cameras.json";
-      a.click();
+    document.getElementById("clearBtn").onclick = () => {
+      selectedIndices.clear();
+      [...cleanups.keys()].forEach(stopTile);
+      render();
     };
+    searchEl.oninput = render;
+    colsEl.onchange = () => gridEl.style.setProperty("--cols", colsEl.value);
 
-    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
-    document.getElementById("importFile").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const data = JSON.parse(await file.text());
-      if (Array.isArray(data)) {
-        cams = data.map(d => ({ id: d.id || crypto.randomUUID(), interval: 5, ...d }));
-        activeIds = new Set(cams.slice(0, 4).map(c => c.id));
-        saveCams();
-        render();
-      }
-    };
-
-    render();
+    loadDirectory();
   </script>
 </body>
 </html>
