@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VibeTube Hub · Sheets Cloud</title>
+  <title>VibeTube · Reproductor Multi-Pantalla</title>
   <style>
     :root {
-      --bg: #090b14;
-      --surface: rgba(20, 25, 45, 0.78);
-      --surface-2: rgba(31, 39, 68, 0.85);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f4f7ff;
-      --muted: #9aa6c7;
-      --p1: #7c3aed;
-      --p2: #06b6d4;
-      --gold: #f59e0b;
+      --bg: #0c1222;
+      --surface: #141d33;
+      --surface-2: #1c2845;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
       --danger: #fb7185;
-      --radius: 18px;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,19 +27,12 @@
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.24), transparent 40%),
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.14), transparent 38%),
         var(--bg);
     }
 
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    /* Login */
+    /* LOGIN */
     .login-wrap {
       min-height: 100vh;
       display: grid;
@@ -48,212 +42,478 @@
 
     .login-card {
       width: 100%;
-      max-width: 410px;
-      padding: 32px;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .badge-pill {
+    .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(124,58,237,.25), rgba(6,182,212,.25));
-      border: 1px solid rgba(255,255,255,.14);
-      margin-bottom: 14px;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
     }
 
-    .badge-premium {
-      background: linear-gradient(90deg, #f59e0b, #f97316);
-      color: #130e04;
-      border: none;
-    }
-
-    h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 6px; margin-bottom: 22px; }
+    .login-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
 
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
     input, select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(9, 12, 24, 0.85);
+      background: #0d1527;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
-    input:focus, select:focus { border-color: var(--p2); }
+    input:focus, select:focus { border-color: var(--accent); }
 
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      color: var(--text);
+      background: var(--surface-2);
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn-grad {
-      width: 100%;
-      color: #fff;
-      background: linear-gradient(135deg, var(--p1), var(--p2));
-    }
+    .btn:hover { background: #243356; }
 
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #071020;
+      border: none;
+      font-weight: 700;
     }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
 
-    .btn-del {
-      background: rgba(251, 113, 133, 0.16);
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.14);
       color: var(--danger);
-      border: 1px solid rgba(251, 113, 133, 0.35);
-      padding: 7px 11px;
-      font-size: 0.8rem;
+      border-color: rgba(251, 113, 133, 0.35);
     }
 
-    /* App */
-    .app { display: none; max-width: 1440px; margin: 0 auto; padding: 16px; }
-    .app.active { display: block; }
+    .btn-ok {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
 
-    topbar {
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+
+    /* APP */
+    .app { display: none; min-height: 100vh; flex-direction: column; }
+    .app.active { display: flex; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .user-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .add-panel {
-      padding: 18px;
-      margin-bottom: 18px;
+    .chip {
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .chip-premium {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #1c1303;
+    }
+
+    /* Collapsible Panels */
+    .drawer-panel {
+      display: none;
+      margin: 10px 14px 0;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .drawer-panel.open { display: block; }
+
+    .add-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) auto;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
       gap: 10px;
       align-items: end;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 16px;
+    .selector-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
-    .card { overflow: hidden; display: flex; flex-direction: column; }
-    .player { aspect-ratio: 16/9; width: 100%; background: #000; }
-    .player iframe { width: 100%; height: 100%; border: 0; }
+    .selector-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
 
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card-title { font-weight: 700; font-size: 1rem; line-height: 1.3; }
-    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+    .select-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .select-item.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .select-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sel-meta { min-width: 0; flex: 1; }
+    .sel-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sel-sub { font-size: 0.72rem; color: var(--muted); }
+
+    /* Users table (Premium) */
+    .users-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .user-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .dot-on { background: var(--ok); }
+    .dot-off { background: var(--danger); }
+
+    /* VIDEO GRID */
+    .stage {
+      flex: 1;
+      padding: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .grid.cols-1 { grid-template-columns: 1fr; }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .vcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .vhead {
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 18, 34, 0.65);
+    }
+    .vtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .player-box > div, .player-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Always-visible bottom audio & action bar */
+    .vcontrols {
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #10182b;
+      border-top: 1px solid var(--border);
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .vol-slider {
+      flex: 1;
+      height: 6px;
+      padding: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .vol-pct {
+      font-size: 0.74rem;
+      color: var(--muted);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 40px 20px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
       color: var(--muted);
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: #111827;
-      border: 1px solid var(--border);
-      opacity: 0;
-      transform: translateY(12px);
-      transition: all 0.25s ease;
+      bottom: 18px;
+      right: 18px;
       z-index: 99;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 768px) {
-      .add-panel { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .grid, .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; }
+      .add-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <!-- LOGIN -->
   <section id="loginView" class="login-wrap">
-    <form id="loginForm" class="glass login-card">
-      <div class="badge-pill">⚡ VibeTube · Google Sheets</div>
-      <h1>Tu espacio de videos</h1>
-      <p class="sub">Inicia sesión para ver, guardar y gestionar tus programas en la nube.</p>
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">VibeTube</div>
+      <p class="login-sub">Ingresa tus credenciales para acceder a tus canales y programas.</p>
       <div class="field">
         <label for="loginUser">Usuario</label>
-        <input id="loginUser" type="text" required autocomplete="username" placeholder="ej. ana o premium" />
+        <input id="loginUser" type="text" required autocomplete="username" placeholder="" />
       </div>
       <div class="field">
         <label for="loginPass">Contraseña</label>
-        <input id="loginPass" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        <input id="loginPass" type="password" required autocomplete="current-password" placeholder="" />
       </div>
-      <button class="btn btn-grad" type="submit">Entrar</button>
+      <button class="btn btn-primary" style="width:100%;padding:11px;" type="submit">Entrar</button>
     </form>
   </section>
 
   <!-- APP -->
   <section id="appView" class="app">
-    <header class="glass topbar">
-      <div class="user-info">
-        <strong>VibeTube</strong>
+    <header class="topbar">
+      <div class="top-left">
+        <span class="brand-mark" style="font-size:1.1rem;margin:0;">VibeTube</span>
         <span id="userLabel" class="chip"></span>
-        <span id="roleBadge" class="badge-pill" style="margin:0;"></span>
+        <span id="roleBadge" class="chip" style="display:none;"></span>
       </div>
-      <div class="controls">
-        <input id="searchInput" type="search" placeholder="Buscar título o categoría..." style="min-width:200px;" />
-        <select id="userFilter" style="display:none;"></select>
-        <button id="refreshBtn" class="btn btn-ghost" type="button">Actualizar</button>
-        <button id="logoutBtn" class="btn btn-del" type="button">Salir</button>
+
+      <div class="top-right">
+        <button id="toggleSelectorBtn" class="btn btn-sm" type="button">📺 Mis videos (<span id="selectedCount">0</span>)</button>
+        <button id="toggleAddBtn" class="btn btn-primary btn-sm" type="button">+ Agregar</button>
+        <button id="toggleUsersBtn" class="btn btn-sm" type="button" style="display:none;">👥 Usuarios</button>
+        <select id="layoutSelect" style="width:auto;padding:5px 8px;font-size:0.8rem;" title="Columnas">
+          <option value="auto">Auto</option>
+          <option value="cols-1">1 por fila</option>
+          <option value="cols-2" selected>2 por fila</option>
+          <option value="cols-3">3 por fila</option>
+        </select>
+        <button id="refreshBtn" class="btn btn-sm" type="button">↻</button>
+        <button id="logoutBtn" class="btn btn-danger btn-sm" type="button">Salir</button>
       </div>
     </header>
 
-    <form id="addForm" class="glass add-panel">
-      <div class="field" style="margin:0;">
-        <label for="videoTitle">Título del programa</label>
-        <input id="videoTitle" type="text" required placeholder="Ej. Noticiero matinal" />
+    <!-- PANEL OCULTABLE: SELECTOR Y BÚSQUEDA -->
+    <div id="selectorPanel" class="drawer-panel">
+      <div class="selector-toolbar">
+        <input id="searchInput" type="search" placeholder="Buscar por título o categoría..." style="max-width:260px;" />
+        <select id="sortSelect" style="width:auto;">
+          <option value="recent">Más recientes</option>
+          <option value="views">Más vistos</option>
+        </select>
+        <select id="userFilter" style="width:auto;display:none;"></select>
+        <button id="selectTwoBtn" class="btn btn-sm" type="button">Ver 2</button>
+        <button id="selectThreeBtn" class="btn btn-sm" type="button">Ver 3</button>
+        <button id="clearSelectionBtn" class="btn btn-sm" type="button">Limpiar pantalla</button>
       </div>
-      <div class="field" style="margin:0;">
-        <label for="videoUrl">URL de YouTube</label>
-        <input id="videoUrl" type="url" required placeholder="https://youtu.be/..." />
-      </div>
-      <div class="field" style="margin:0;">
-        <label for="videoCat">Categoría</label>
-        <input id="videoCat" type="text" placeholder="Música, Tech, Noticias..." />
-      </div>
-      <div id="targetUserWrap" class="field" style="margin:0; display:none;">
-        <label for="targetUser">Asignar a usuario</label>
-        <select id="targetUser"></select>
-      </div>
-      <button class="btn btn-grad" type="submit">+ Guardar</button>
-    </form>
+      <div id="selectorList" class="selector-list"></div>
+    </div>
 
-    <main id="videoGrid" class="grid"></main>
+    <!-- PANEL OCULTABLE: AGREGAR VIDEO -->
+    <div id="addPanel" class="drawer-panel">
+      <form id="addForm" class="add-grid">
+        <div class="field" style="margin:0;">
+          <label for="videoTitle">Título del programa</label>
+          <input id="videoTitle" type="text" required placeholder="Escribe un título..." />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="videoUrl">Enlace de YouTube</label>
+          <input id="videoUrl" type="url" required placeholder="https://youtu.be/..." />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="videoCat">Categoría</label>
+          <input id="videoCat" type="text" placeholder="Noticias, Música, Serie..." />
+        </div>
+        <div id="targetUserWrap" class="field" style="margin:0;display:none;">
+          <label for="targetUser">Asignar a</label>
+          <select id="targetUser"></select>
+        </div>
+        <button class="btn btn-primary" type="submit">Guardar</button>
+      </form>
+    </div>
+
+    <!-- PANEL OCULTABLE: GESTIÓN DE USUARIOS (SOLO PREMIUM) -->
+    <div id="usersPanel" class="drawer-panel">
+      <form id="addUserForm" class="add-grid">
+        <div class="field" style="margin:0;">
+          <label for="newUsuario">Usuario</label>
+          <input id="newUsuario" type="text" required placeholder="" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="newNombre">Nombre</label>
+          <input id="newNombre" type="text" required placeholder="Nombre visible" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="newClave">Contraseña</label>
+          <input id="newClave" type="text" required placeholder="" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="newRol">Perfil</label>
+          <select id="newRol">
+            <option value="user">Usuario estándar</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">+ Crear usuario</button>
+      </form>
+      <div id="usersList" class="users-list"></div>
+    </div>
+
+    <!-- ESCENARIO PRINCIPAL DE VIDEOS -->
+    <main class="stage">
+      <div id="videoGrid" class="grid cols-2">
+        <div class="empty-state">
+          Pulsa <strong>“📺 Mis videos”</strong> arriba para elegir 2, 3 o más programas para ver al mismo tiempo.
+        </div>
+      </div>
+    </main>
   </section>
 
   <div id="toast" class="toast"></div>
 
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyfsAgo_Frb8ySdRLFPwiyCAuMWknQ-qloH8AvUbMF6OsiVu5zxjW_yonRqcNO9gjYs/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyikVa3Y84gtxRzQYnqumrSNRF5z92P8uM-_EZbicJF0Z88N__it2qBJCbZ23YseaK4Xg/exec';
+
     let session = null;
     let allVideos = [];
+    let usersList = [];
+    let selectedIds = new Set();
+    let players = {}; // videoRowId -> YT.Player instance
+    let ytReady = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytReady = true;
+      // Inicializa cualquier tarjeta pendiente
+      selectedIds.forEach(id => {
+        const v = allVideos.find(x => x.id === id);
+        if (v && !players[id]) mountPlayer(v);
+      });
+    }
 
     const toast = (msg) => {
       const el = document.getElementById('toast');
@@ -271,6 +531,27 @@
       return res.json();
     }
 
+    // Paneles ocultables
+    function togglePanel(id) {
+      const target = document.getElementById(id);
+      const willOpen = !target.classList.contains('open');
+      document.querySelectorAll('.drawer-panel').forEach(p => p.classList.remove('open'));
+      if (willOpen) target.classList.add('open');
+    }
+
+    document.getElementById('toggleSelectorBtn').onclick = () => togglePanel('selectorPanel');
+    document.getElementById('toggleAddBtn').onclick = () => togglePanel('addPanel');
+    document.getElementById('toggleUsersBtn').onclick = () => {
+      togglePanel('usersPanel');
+      renderUsersList();
+    };
+
+    document.getElementById('layoutSelect').onchange = (e) => {
+      const grid = document.getElementById('videoGrid');
+      grid.className = 'grid ' + (e.target.value === 'auto' ? '' : e.target.value);
+    };
+
+    // Login
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const usuario = document.getElementById('loginUser').value.trim().toLowerCase();
@@ -280,25 +561,25 @@
       if (!data.ok) return toast(data.error || 'Error al iniciar sesión');
 
       session = { usuario, clave, ...data.user };
-      showApp();
-      await loadVideos();
-    });
-
-    function showApp() {
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('appView').classList.add('active');
-      document.getElementById('userLabel').textContent = `@${session.usuario} · ${session.nombre}`;
+      document.getElementById('userLabel').textContent = `@${session.usuario}`;
 
-      const badge = document.getElementById('roleBadge');
       const isPrem = session.rol === 'premium';
-      badge.textContent = isPrem ? '👑 PREMIUM GLOBAL' : '👤 USUARIO';
-      badge.className = isPrem ? 'badge-pill badge-premium' : 'badge-pill';
+      const badge = document.getElementById('roleBadge');
+      if (isPrem) {
+        badge.style.display = 'inline-block';
+        badge.textContent = '★ PREMIUM';
+        badge.className = 'chip chip-premium';
+        document.getElementById('toggleUsersBtn').style.display = 'inline-flex';
+        document.getElementById('userFilter').style.display = 'inline-block';
+        document.getElementById('targetUserWrap').style.display = 'flex';
+      }
 
-      document.getElementById('userFilter').style.display = isPrem ? 'inline-block' : 'none';
-      document.getElementById('targetUserWrap').style.display = isPrem ? 'flex' : 'none';
-    }
+      await loadVideos(true);
+    });
 
-    async function loadVideos() {
+    async function loadVideos(autoPickInitial = false) {
       const filterUser = document.getElementById('userFilter').value || '';
       const data = await api({
         action: 'listVideos',
@@ -306,60 +587,226 @@
         clave: session.clave,
         filterUser
       });
-      if (!data.ok) return toast(data.error || 'No se pudieron cargar los videos');
+      if (!data.ok) return toast(data.error || 'No se pudo cargar la lista');
 
       allVideos = data.videos || [];
-
       if (session.rol === 'premium' && Array.isArray(data.usersList)) {
-        const filterSel = document.getElementById('userFilter');
-        const targetSel = document.getElementById('targetUser');
-        const prevFilter = filterSel.value;
-
-        filterSel.innerHTML = `<option value="__all__">Todos los usuarios</option>` +
-          data.usersList.map(u => `<option value="${u}">@${u}</option>`).join('');
-        filterSel.value = prevFilter || '__all__';
-
-        targetSel.innerHTML = data.usersList.map(u => `<option value="${u}">@${u}</option>`).join('');
-        targetSel.value = session.usuario;
+        usersList = data.usersList;
+        syncUserDropdowns();
+        renderUsersList();
       }
 
-      renderVideos();
+      // Al iniciar por primera vez, muestra hasta 2 videos para comodidad
+      if (autoPickInitial && selectedIds.size === 0 && allVideos.length > 0) {
+        allVideos.slice(0, 2).forEach(v => addVideoCardToStage(v, false));
+      }
+
+      // Limpia si un video ya no existe
+      Array.from(selectedIds).forEach(id => {
+        if (!allVideos.some(v => v.id === id)) removeVideoCardFromStage(id);
+      });
+
+      renderSelectorList();
+      updateEmptyState();
     }
 
-    function renderVideos() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const grid = document.getElementById('videoGrid');
+    function syncUserDropdowns() {
+      const fSel = document.getElementById('userFilter');
+      const tSel = document.getElementById('targetUser');
+      const prev = fSel.value;
 
-      const filtered = allVideos.filter(v =>
+      fSel.innerHTML = `<option value="__all__">Todos los usuarios</option>` +
+        usersList.map(u => `<option value="${escapeAttr(u.usuario)}">@${escapeHtml(u.usuario)}</option>`).join('');
+      fSel.value = prev || '__all__';
+
+      tSel.innerHTML = usersList.map(u => `<option value="${escapeAttr(u.usuario)}">@${escapeHtml(u.usuario)}</option>`).join('');
+      tSel.value = session.usuario;
+    }
+
+    function getFilteredSortedVideos() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const sort = document.getElementById('sortSelect').value;
+
+      const list = allVideos.filter(v =>
         v.titulo.toLowerCase().includes(q) ||
         v.categoria.toLowerCase().includes(q) ||
         v.usuario.toLowerCase().includes(q)
       );
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="glass" style="padding:24px;grid-column:1/-1;text-align:center;color:var(--muted);">No hay videos guardados todavía.</div>`;
+      if (sort === 'views') {
+        list.sort((a, b) => (b.vistas || 0) - (a.vistas || 0));
+      }
+      return list;
+    }
+
+    function renderSelectorList() {
+      const container = document.getElementById('selectorList');
+      const list = getFilteredSortedVideos();
+      document.getElementById('selectedCount').textContent = selectedIds.size;
+
+      if (!list.length) {
+        container.innerHTML = `<div style="color:var(--muted);font-size:0.85rem;">No hay videos con ese filtro.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(v => `
-        <article class="glass card">
-          <div class="player">
-            <iframe src="https://www.youtube-nocookie.com/embed/${escapeAttr(v.videoId)}" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${escapeHtml(v.titulo)}</div>
-            <div class="meta-row">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <span class="chip">${escapeHtml(v.categoria)}</span>
-                ${session.rol === 'premium' ? `<span class="chip">@${escapeHtml(v.usuario)}</span>` : ''}
-              </div>
-              <button class="btn btn-del" onclick="removeVideo('${v.id}')">Eliminar</button>
+      container.innerHTML = list.map(v => {
+        const checked = selectedIds.has(v.id);
+        return `
+          <div class="select-item ${checked ? 'selected' : ''}" onclick="toggleVideoSelection('${v.id}', event)">
+            <input type="checkbox" ${checked ? 'checked' : ''} />
+            <div class="sel-meta">
+              <div class="sel-title">${escapeHtml(v.titulo)}</div>
+              <div class="sel-sub">${escapeHtml(v.categoria)} · ${v.vistas || 0} vistas${session.rol === 'premium' ? ` · @${escapeHtml(v.usuario)}` : ''}</div>
             </div>
+            <button class="btn btn-danger btn-sm" type="button" onclick="deleteVideoPermanently('${v.id}', event)" title="Eliminar de la lista">✕</button>
           </div>
-        </article>
-      `).join('');
+        `;
+      }).join('');
     }
 
+    function toggleVideoSelection(id, e) {
+      if (e && e.target.closest('button')) return;
+      const v = allVideos.find(x => x.id === id);
+      if (!v) return;
+
+      if (selectedIds.has(id)) {
+        removeVideoCardFromStage(id);
+      } else {
+        addVideoCardToStage(v, true);
+      }
+      renderSelectorList();
+      updateEmptyState();
+    }
+
+    // Agrega la tarjeta SIN reiniciar los demás videos
+    function addVideoCardToStage(v, countView = true) {
+      if (selectedIds.has(v.id)) return;
+      selectedIds.add(v.id);
+
+      const grid = document.getElementById('videoGrid');
+      const empty = grid.querySelector('.empty-state');
+      if (empty) empty.remove();
+
+      const card = document.createElement('article');
+      card.className = 'vcard';
+      card.id = `card-${v.id}`;
+      card.innerHTML = `
+        <div class="vhead">
+          <div class="vtitle">${escapeHtml(v.titulo)}</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="chip" id="views-${v.id}">${v.vistas || 0} vistas</span>
+            <button class="btn btn-sm" type="button" onclick="removeVideoCardFromStage('${v.id}');renderSelectorList();updateEmptyState();" title="Quitar de la pantalla">Ocultar</button>
+          </div>
+        </div>
+        <div class="player-box">
+          <div id="yt-${v.id}"></div>
+        </div>
+        <div class="vcontrols">
+          <button class="btn btn-sm" type="button" id="playbtn-${v.id}" onclick="togglePlay('${v.id}')">▶ Play</button>
+          <div class="audio-bar">
+            <button class="btn btn-sm" type="button" id="mutebtn-${v.id}" onclick="toggleMute('${v.id}')">🔊</button>
+            <input class="vol-slider" type="range" min="0" max="100" value="80" id="vol-${v.id}" oninput="changeVolume('${v.id}', this.value)" />
+            <span class="vol-pct" id="volpct-${v.id}">80%</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      if (ytReady) mountPlayer(v);
+
+      if (countView) {
+        api({ action: 'trackView', usuario: session.usuario, clave: session.clave, id: v.id })
+          .then(res => {
+            if (res.ok) {
+              v.vistas = res.vistas;
+              const badge = document.getElementById(`views-${v.id}`);
+              if (badge) badge.textContent = `${res.vistas} vistas`;
+              renderSelectorList();
+            }
+          }).catch(() => {});
+      }
+    }
+
+    function mountPlayer(v) {
+      const targetId = `yt-${v.id}`;
+      if (!document.getElementById(targetId) || players[v.id]) return;
+
+      players[v.id] = new YT.Player(targetId, {
+        videoId: v.videoId,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: (ev) => {
+            const slider = document.getElementById(`vol-${v.id}`);
+            const vol = slider ? Number(slider.value) : 80;
+            ev.target.setVolume(vol);
+          },
+          onStateChange: (ev) => {
+            const btn = document.getElementById(`playbtn-${v.id}`);
+            if (!btn) return;
+            btn.textContent = ev.data === YT.PlayerState.PLAYING ? '⏸ Pausa' : '▶ Play';
+          }
+        }
+      });
+    }
+
+    function removeVideoCardFromStage(id) {
+      selectedIds.delete(id);
+      if (players[id]) {
+        try { players[id].destroy(); } catch (_) {}
+        delete players[id];
+      }
+      const card = document.getElementById(`card-${id}`);
+      if (card) card.remove();
+    }
+
+    function updateEmptyState() {
+      const grid = document.getElementById('videoGrid');
+      document.getElementById('selectedCount').textContent = selectedIds.size;
+      if (selectedIds.size === 0 && !grid.querySelector('.empty-state')) {
+        grid.innerHTML = `<div class="empty-state">Pulsa <strong>“📺 Mis videos”</strong> arriba para elegir 2, 3 o más programas para ver al mismo tiempo.</div>`;
+      }
+    }
+
+    // Controles inferiores de audio y reproducción
+    function togglePlay(id) {
+      const p = players[id];
+      if (!p || !p.getPlayerState) return;
+      if (p.getPlayerState() === YT.PlayerState.PLAYING) p.pauseVideo();
+      else p.playVideo();
+    }
+
+    function changeVolume(id, val) {
+      const num = Number(val);
+      const pct = document.getElementById(`volpct-${id}`);
+      const mbtn = document.getElementById(`mutebtn-${id}`);
+      if (pct) pct.textContent = `${num}%`;
+      if (mbtn) mbtn.textContent = num === 0 ? '🔇' : '🔊';
+      const p = players[id];
+      if (p && p.setVolume) {
+        if (p.isMuted && p.isMuted() && num > 0) p.unMute();
+        p.setVolume(num);
+      }
+    }
+
+    function toggleMute(id) {
+      const p = players[id];
+      const mbtn = document.getElementById(`mutebtn-${id}`);
+      if (!p || !p.isMuted) return;
+      if (p.isMuted()) {
+        p.unMute();
+        if (mbtn) mbtn.textContent = '🔊';
+      } else {
+        p.mute();
+        if (mbtn) mbtn.textContent = '🔇';
+      }
+    }
+
+    // Guardar nuevo video SIN reiniciar los demás
     document.getElementById('addForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const titulo = document.getElementById('videoTitle').value.trim();
@@ -375,33 +822,117 @@
       });
 
       if (!data.ok) return toast(data.error || 'No se pudo guardar');
+
+      allVideos.unshift(data.video);
+      addVideoCardToStage(data.video, false);
+      renderSelectorList();
+      updateEmptyState();
+
       e.target.reset();
-      toast('Guardado en Google Sheets ✨');
-      await loadVideos();
+      document.getElementById('addPanel').classList.remove('open');
+      toast('Video agregado sin reiniciar los demás ✨');
     });
 
-    async function removeVideo(id) {
-      const data = await api({
-        action: 'deleteVideo',
-        usuario: session.usuario,
-        clave: session.clave,
-        id
-      });
+    async function deleteVideoPermanently(id, e) {
+      if (e) e.stopPropagation();
+      const data = await api({ action: 'deleteVideo', usuario: session.usuario, clave: session.clave, id });
       if (!data.ok) return toast(data.error || 'No se pudo eliminar');
+      allVideos = allVideos.filter(v => v.id !== id);
+      removeVideoCardFromStage(id);
+      renderSelectorList();
+      updateEmptyState();
       toast('Video eliminado');
-      await loadVideos();
     }
 
-    document.getElementById('searchInput').addEventListener('input', renderVideos);
-    document.getElementById('userFilter').addEventListener('change', loadVideos);
-    document.getElementById('refreshBtn').addEventListener('click', loadVideos);
-    document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+    // Botones rápidos de selección
+    document.getElementById('selectTwoBtn').onclick = () => {
+      const list = getFilteredSortedVideos().slice(0, 2);
+      list.forEach(v => addVideoCardToStage(v, true));
+      renderSelectorList();
+      updateEmptyState();
+    };
+    document.getElementById('selectThreeBtn').onclick = () => {
+      const list = getFilteredSortedVideos().slice(0, 3);
+      list.forEach(v => addVideoCardToStage(v, true));
+      renderSelectorList();
+      updateEmptyState();
+    };
+    document.getElementById('clearSelectionBtn').onclick = () => {
+      Array.from(selectedIds).forEach(id => removeVideoCardFromStage(id));
+      renderSelectorList();
+      updateEmptyState();
+    };
+
+    // Gestión de usuarios (Premium)
+    function renderUsersList() {
+      if (session.rol !== 'premium') return;
+      const box = document.getElementById('usersList');
+      box.innerHTML = usersList.map(u => `
+        <div class="user-card">
+          <div>
+            <div style="font-weight:700;font-size:0.86rem;">
+              <span class="dot ${u.activo ? 'dot-on' : 'dot-off'}"></span>@${escapeHtml(u.usuario)}
+              ${u.rol === 'premium' ? '<span class="chip chip-premium" style="margin-left:4px;font-size:0.65rem;padding:2px 6px;">PREMIUM</span>' : ''}
+            </div>
+            <div style="font-size:0.74rem;color:var(--muted);">${escapeHtml(u.nombre)} · ${u.activo ? 'Activo' : 'Inactivo'}</div>
+          </div>
+          ${u.usuario !== session.usuario ? `
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-sm ${u.activo ? '' : 'btn-ok'}" onclick="toggleUserStatus('${escapeAttr(u.usuario)}')">${u.activo ? 'Pausar' : 'Activar'}</button>
+              <button class="btn btn-danger btn-sm" onclick="removeUser('${escapeAttr(u.usuario)}')">✕</button>
+            </div>
+          ` : `<span class="chip">Tú</span>`}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await api({
+        action: 'addUser',
+        usuario: session.usuario,
+        clave: session.clave,
+        newUsuario: document.getElementById('newUsuario').value.trim(),
+        newNombre: document.getElementById('newNombre').value.trim(),
+        newClave: document.getElementById('newClave').value.trim(),
+        newRol: document.getElementById('newRol').value
+      });
+      if (!res.ok) return toast(res.error || 'No se pudo crear');
+      usersList = res.users || usersList;
+      syncUserDropdowns();
+      renderUsersList();
+      e.target.reset();
+      toast('Usuario creado');
+    });
+
+    async function toggleUserStatus(targetUsuario) {
+      const res = await api({ action: 'toggleUser', usuario: session.usuario, clave: session.clave, targetUsuario });
+      if (!res.ok) return toast(res.error || 'Error');
+      usersList = res.users || usersList;
+      syncUserDropdowns();
+      renderUsersList();
+    }
+
+    async function removeUser(targetUsuario) {
+      const res = await api({ action: 'deleteUser', usuario: session.usuario, clave: session.clave, targetUsuario });
+      if (!res.ok) return toast(res.error || 'Error');
+      usersList = res.users || usersList;
+      syncUserDropdowns();
+      renderUsersList();
+      toast('Usuario eliminado');
+    }
+
+    document.getElementById('searchInput').oninput = renderSelectorList;
+    document.getElementById('sortSelect').onchange = renderSelectorList;
+    document.getElementById('userFilter').onchange = () => loadVideos(false);
+    document.getElementById('refreshBtn').onclick = () => loadVideos(false);
+    document.getElementById('logoutBtn').onclick = () => location.reload();
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
     function escapeAttr(s) {
-      return String(s).replace(/[^A-Za-z0-9_-]/g, '');
+      return String(s).replace(/[^A-Za-z0-9_.-]/g, '');
     }
   </script>
 </body>
